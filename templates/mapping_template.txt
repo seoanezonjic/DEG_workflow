@@ -21,7 +21,7 @@ clean_samples){
 			fastqs=$read_folder'/'$sample'.fastq.gz'
 		fi
 		?
-		pytrimngs -t $trim_template -Q $fastqs -w 48 -M 1000m -P "quality_threshold=$MIN_QUAL;minlength=$min_read_length `echo $Add_trimming_opt`" -O ./
+		pytrimngs -t $trim_template -Q $fastqs -w 48 -M 2500 -P "quality_threshold=$MIN_QUAL;minlength=$min_read_length `echo $Add_trimming_opt`" -O ./
 		### DISCLAIMER: java logs are appended in each execution, not overwritten
 	fi
 
