@@ -43,7 +43,7 @@ elif [ $experiment_type == "RNAseq_transcriptome" ]; then
 elif [ $experiment_type == "miRNAseq_detection" ]; then
 	out=$mapping_ref'/bowtie_index_mirna'
 	if ! [[ -d $out || -L $out ]]; then
-		module load samtools/1.16
+		module load samtools
 		. ~soft_bio_267/initializes/init_mirdeep2
 		mkdir -p $out
 		bowtie-build $mapping_ref'/genome.fa' $out'/genome'
