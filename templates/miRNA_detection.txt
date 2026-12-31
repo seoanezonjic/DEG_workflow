@@ -3,7 +3,6 @@ clean_samples){
 	resources: -u 1 -n cpu -c 12 -t '7-0:00:00' -m '40gb'
 	echo [cpu]
 	source ~soft_bio_267/initializes/init_pytrimngs
-	source ~/dev_py/pytrimngs_env/bin/activate
 	source ~soft_bio_267/initializes/init_fastqc	
 	#rm -rf output_files*
 	fastqs=$read_folder'/'$sample'.fastq.gz'
@@ -15,7 +14,7 @@ clean_samples){
                 ln -s $link_path/$sample/pytrimngs_0000/output_files ./
         else    
 	?
-		pytrimngs -t $trim_template -Q $fastqs -w 36 -M 1000m -P "quality_threshold=$MIN_QUAL;minlength=$MIN_MIRNA_LENGTH`echo -e $Add_trimming_opt`" -O ./
+		pytrimngs -t $trim_template -Q $fastqs -w 36 -M 1000 -P "quality_threshold=$MIN_QUAL;minlength=$MIN_MIRNA_LENGTH`echo -e $Add_trimming_opt`" -O ./
  	fi
 	if [ ! -s output_files/single_.fastq.gz ]; then
 		>&2 echo "Triming has failed"
