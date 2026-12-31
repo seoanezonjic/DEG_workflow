@@ -123,5 +123,7 @@ align_rna_seq){
 		source ~soft_bio_267/initializes/init_R
 		alt_mapping.sh $seq_reference # No fastq?
 	fi
+
+	task_check: -c "[[ -s selected_counts ]]"
 }
 
